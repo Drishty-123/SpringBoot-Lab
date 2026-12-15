@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Developer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Asha Verma\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"bio\": \"Backend developer\",\n  \"city\": \"Delhi\",\n  \"yearsOfExperience\": 3,\n  \"gitHubUrl\": \"asha-verma\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha-verma\",\n  \"skills\": [\"Java\", \"Spring Boot\"]\n}"},
+        "url": "http://localhost:8080/api/v1/developers"
+      }
+    },
+    {"name": "List Developers", "request": {"method": "GET", "url": "http://localhost:8080/api/v1/developers"}},
+    {"name": "Get Developer", "request": {"method": "GET", "url": "http://localhost:8080/api/v1/developers/1"}},
+    {"name": "Search Developer Skill", "request": {"method": "GET", "url": "http://localhost:8080/api/v1/developers/search?skill=Java"}},
+    {
+      "name": "Put Developer",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Asha Verma\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"bio\": \"Senior backend developer\",\n  \"city\": \"Delhi\",\n  \"yearsOfExperience\": 4,\n  \"gitHubUrl\": \"asha-verma\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha-verma\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"},
+        "url": "http://localhost:8080/api/v1/developers/1"
+      }
+    },
+    {
+      "name": "Patch Developer",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{ \"city\": \"Mumbai\", \"yearsOfExperience\": 5 }"},
+        "url": "http://localhost:8080/api/v1/developers/1"
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"title\": \"DevConnect API\",\n  \"description\": \"Complete Spring Boot API\",\n  \"status\": \"IN_PROGRESS\",\n  \"ownerId\": 1\n}"},
+        "url": "http://localhost:8080/api/v1/projects"
+      }
+    },
+    {"name": "List Projects", "request": {"method": "GET", "url": "http://localhost:8080/api/v1/projects"}},
+    {"name": "Get Project", "request": {"method": "GET", "url": "http://localhost:8080/api/v1/projects/1"}},
+    {"name": "Projects by Developer", "request": {"method": "GET", "url": "http://localhost:8080/api/v1/developers/1/projects"}},
+    {
+      "name": "Patch Project",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{ \"status\": \"COMPLETED\" }"},
+        "url": "http://localhost:8080/api/v1/projects/1"
+      }
+    }
+  ]
+}

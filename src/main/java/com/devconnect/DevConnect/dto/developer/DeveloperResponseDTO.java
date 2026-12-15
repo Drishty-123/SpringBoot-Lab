@@ -11,7 +11,9 @@ public class DeveloperResponseDTO {
     private Long id;
     private String name;
     private String email;
+    private String phoneNumber;
     private String bio;
+    private String city;
     private Double yearsOfExperience;
     private String githubUrl;
     private String linkedinUrl;
@@ -41,7 +43,9 @@ public class DeveloperResponseDTO {
         response.id = developer.getDeveloperId();
         response.name = developer.getName();
         response.email = developer.getEmail();
+        response.phoneNumber = developer.getPhoneNumber();
         response.bio = developer.getBio();
+        response.city = developer.getCity();
         response.yearsOfExperience = developer.getYearsOfExperience();
         response.githubUrl = developer.getGithubInURL();
         response.linkedinUrl = developer.getLinkedInURL();
@@ -75,6 +79,19 @@ public class DeveloperResponseDTO {
 
         return response;
     }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public String getPhoneNumber() { return phoneNumber; }
+    public String getBio() { return bio; }
+    public String getCity() { return city; }
+    public Double getYearsOfExperience() { return yearsOfExperience; }
+    public String getGithubUrl() { return githubUrl; }
+    public String getLinkedinUrl() { return linkedinUrl; }
+    public List<String> getSkills() { return skills; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
 
 
 

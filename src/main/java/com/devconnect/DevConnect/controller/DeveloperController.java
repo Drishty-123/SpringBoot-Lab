@@ -2,7 +2,8 @@ package com.devconnect.DevConnect.controller;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 import com.devconnect.DevConnect.service.DeveloperService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -10,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/developers")
@@ -27,8 +27,8 @@ public class DeveloperController {
 
 
     @GetMapping
-    public ResponseEntity<List<Developer>> getAllDevelopers() {
-        List<Developer> allDevelopers = developerService.getAllDevelopers();
+    public ResponseEntity<List<DeveloperResponseDTO>> getAllDevelopers() {
+        List<DeveloperResponseDTO> allDevelopers = developerService.getAllDevelopers();
 
         if(allDevelopers == null || allDevelopers.isEmpty()) {
             return ResponseEntity.noContent().build();
@@ -51,13 +51,9 @@ public class DeveloperController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<Developer>> getDevelopersBySkill(
-            @RequestParam String skill,
-            @RequestParam(required = false) String name,
-            @RequestParam(defaultValue = "0") int cpunt
-    ) {
+    public ResponseEntity<List<DeveloperResponseDTO>> getDevelopersBySkill(@RequestParam String skill) {
 
-        List<Developer> developerWithSkills = developerService.getDevelopersBySkill(skill);
+        List<DeveloperResponseDTO> developerWithSkills = developerService.getDevelopersBySkill(skill);
 
         if(developerWithSkills == null || developerWithSkills.isEmpty()) {
             return ResponseEntity.noContent().build();
@@ -89,9 +85,9 @@ public class DeveloperController {
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<Developer> replaceDeveloper(@PathVariable Long id, @RequestBody Developer developer) {
-
-        Developer newDeveloper = developerService.replaceDeveloper(id, developer);
+    public ResponseEntity<DeveloperResponseDTO> replaceDeveloper(@PathVariable Long id,
+                                                                  @Valid @RequestBody UpdateDeveloperRequestDTO request) {
+        DeveloperResponseDTO newDeveloper = developerService.replaceDeveloper(id, request);
 
         if(newDeveloper == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
@@ -102,9 +98,11 @@ public class DeveloperController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Developer> updateDeveloper(@PathVariable Long developerId,
-                                                     Map<String, Object> updatedValues) {
-        return ResponseEntity.ok(developerService.updateDeveloper(developerId, updatedValues));
+    public ResponseEntity<DeveloperResponseDTO> updateDeveloper(@PathVariable("id") Long developerId,
+                                                                @RequestBody PatchDeveloperRequestDTO updatedValues) {
+        DeveloperResponseDTO response = developerService.updateDeveloper(developerId, updatedValues);
+        if (response == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(response);
     }
 
 
